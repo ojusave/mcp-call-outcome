@@ -1,0 +1,12 @@
+[project]
+name = "mcp-call-outcome-fixture"
+version = "0.1.0"
+description = "Reproducible client handoff, crash and authorization controls for FSIG issue 20"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.26,<2", "pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+junit_family = "xunit1"
