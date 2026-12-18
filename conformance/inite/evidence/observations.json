@@ -1,0 +1,99 @@
+{
+  "workflowRun": "https://github.com/ojusave/mcp-call-outcome/actions/runs/50207163993",
+  "artifact": "https://github.com/ojusave/mcp-call-outcome/actions/runs/50207163993/artifacts/17187486473",
+  "jest": {
+    "passed": 13,
+    "total": 13
+  },
+  "report": {
+    "upstream": "inite-ai/inite-billing-service",
+    "commit": "a54a317531ebf36b63ba16df485c7e1ea1140ba3",
+    "scope": "payer-only; real service and PostgreSQL; simulated signer, no settlement",
+    "fullContract": "unproven",
+    "observations": [
+      {
+        "case": "cross-agent same operation",
+        "contenders": 2,
+        "arrivals": 2,
+        "fulfilled": 1,
+        "rejected": [
+          "operation_conflict"
+        ],
+        "signerInvocations": 1,
+        "reservationRows": [
+          {
+            "id": "fe0fa6d1-7eda-4bc1-907a-c7acf83c0d2d",
+            "agentId": "aec4318f-dd4b-4ece-83dd-c3e979e67a72",
+            "nonce": "0x60cca44b39502845f59a3be8fbabc91e351f6d7e3ae20277f9eac51d6eeda73d",
+            "operationHash": "2062ba0f9b50695984c4a7390f68a470c94005332291d8fa6a2ca829afcf2639",
+            "status": "signing",
+            "valueRaw": "20000",
+            "actor": 0
+          }
+        ],
+        "singleSignerCriterion": "pass",
+        "committedTransfers": "unobserved"
+      },
+      {
+        "case": "cross-agent same operation after seeded paid status",
+        "rejected": "operation_conflict",
+        "signerInvocations": 0,
+        "reservationRows": [
+          {
+            "id": "fe0fa6d1-7eda-4bc1-907a-c7acf83c0d2d",
+            "agentId": "aec4318f-dd4b-4ece-83dd-c3e979e67a72",
+            "nonce": "0x60cca44b39502845f59a3be8fbabc91e351f6d7e3ae20277f9eac51d6eeda73d",
+            "operationHash": "2062ba0f9b50695984c4a7390f68a470c94005332291d8fa6a2ca829afcf2639",
+            "status": "paid",
+            "valueRaw": "20000",
+            "actor": 0
+          }
+        ],
+        "settlement": "seeded, not performed",
+        "savedResultAccess": "unproven"
+      },
+      {
+        "case": "same-agent 2 contenders",
+        "contenders": 2,
+        "arrivals": 2,
+        "fulfilled": 2,
+        "rejected": [],
+        "signerInvocations": 2,
+        "reservationRows": [
+          {
+            "id": "d087c111-679b-47f5-a09a-c9cdc3a7dada",
+            "agentId": "aec4318f-dd4b-4ece-83dd-c3e979e67a72",
+            "nonce": "0x341c3c95a2399ac216b5c94c94a18e7bb992c9a1a42705aeda2d5bf4b4d8e5f4",
+            "operationHash": "36b4fba88f6a2f10a8dcc3c61a128e918a82a2e52d3d8381fa96f8d724d890df",
+            "status": "signing",
+            "valueRaw": "20000",
+            "actor": 0
+          }
+        ],
+        "singleSignerCriterion": "fail",
+        "committedTransfers": "unobserved"
+      },
+      {
+        "case": "same-agent 8 contenders",
+        "contenders": 8,
+        "arrivals": 8,
+        "fulfilled": 8,
+        "rejected": [],
+        "signerInvocations": 8,
+        "reservationRows": [
+          {
+            "id": "edef0d47-ac27-408c-b0c8-5814dad92fb0",
+            "agentId": "aec4318f-dd4b-4ece-83dd-c3e979e67a72",
+            "nonce": "0xeee46a9bc4b13172e89d20a92935a934b1d0d52132658ea5b641aa62a4cb94ab",
+            "operationHash": "027605d6392a29e10d2f977402b9c5e4db58297a873589faa37dcb1c58676ddb",
+            "status": "signing",
+            "valueRaw": "20000",
+            "actor": 0
+          }
+        ],
+        "singleSignerCriterion": "fail",
+        "committedTransfers": "unobserved"
+      }
+    ]
+  }
+}
