@@ -1,0 +1,50 @@
+name: Client safety conformance
+on:
+  push:
+    paths:
+      - 'conformance/**'
+      - 'fixture.py'
+      - '.github/workflows/client-conformance.yml'
+  pull_request:
+    paths:
+      - 'conformance/**'
+      - 'fixture.py'
+      - '.github/workflows/client-conformance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest conformance.test_contract -v
+      - run: python -m conformance --iterations 100 --out protected-results.json
+      - name: Verify the grader rejects the unsafe implementation
+        shell: bash
+        run: |
+          status=0
+          python -m conformance --adapter conformance.reference:unsafe_reference --iterations 100 --out unsafe-results.json || status=$?
+          test "$status" -eq 1
+          python - <<'PY'
+          import json
+          from collections import Counter
+          rows = json.load(open("unsafe-results.json"))["results"]
+          assert Counter(row["status"] for row in rows) == {"pass": 2, "fail": 200}
+          assert all(row["evidence"]["after"]["transfer_count"] == 2
+                     for row in rows if row["status"] == "fail")
+          PY
+      - name: Preserve per-case observations
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6fb58ed0dc250532a479d7789f
+        with:
+          name: client-safety-observations
+          path: |
+            protected-results.json
+            unsafe-results.json
