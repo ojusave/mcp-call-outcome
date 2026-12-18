@@ -67,3 +67,12 @@ The authority checks are a host-local ACL. In SDK tests the trusted launcher sup
 [Local raw output](evidence/local.log), [JUnit report](evidence/local.xml), and [environment/source manifest](evidence/manifest.json) accompany the implementation. GitHub Actions runs the full suite on Linux and macOS and retains its own logs and JUnit artifacts. Consult each run's status; a configured workflow is not itself evidence of a pass.
 
 The intended next step is to agree on a shared-fixture location and adapt these assertions to it, including comparison against INITE. No upstream PR is implied by this repository.
+
+
+### Portable client safety contract
+
+The experimental [conformance harness](conformance/README.md) extracts
+continuation authority and atomic claim assertions behind a replaceable adapter.
+Run it without dependencies using `python -m conformance --out results.json`.
+It includes explicit negative controls and reports each case independently;
+no claim of upstream adoption or third-party conformance is made.
