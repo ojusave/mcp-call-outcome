@@ -1,0 +1,83 @@
+name: Independent INITE payer comparison
+on:
+  push:
+    paths:
+      - 'conformance/inite/**'
+      - '.github/workflows/inite-comparison.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15
+        env:
+          POSTGRES_DB: inite_billing_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6381:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5433/inite_billing_test?schema=billing
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5433/inite_billing_test?schema=billing
+      REDIS_URL: redis://localhost:6381
+      TEST_REDIS_URL: redis://localhost:6381
+      JWT_SECRET: test-jwt-secret
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: conformance-repo
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: inite-ai/inite-billing-service
+          ref: a54a317531ebf36b63ba16df485c7e1ea1140ba3
+          path: inite
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Install pinned upstream dependencies
+        working-directory: inite
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Apply upstream migrations
+        working-directory: inite
+        run: npx prisma migrate deploy
+      - name: Inject independent probe
+        run: python3 conformance-repo/conformance/inite/inject.py inite
+      - name: Run real payer against test database
+        working-directory: inite
+        shell: bash
+        run: |
+          export FSIG_INITE_REPORT="$GITHUB_WORKSPACE/inite-observations.json"
+          npx jest --runInBand --forceExit test/wallet-agents.spec.ts --json --outputFile="$GITHUB_WORKSPACE/inite-jest.json"
+          test -s "$FSIG_INITE_REPORT"
+          cat "$FSIG_INITE_REPORT"
+      - name: Retain observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inite-observations
+          path: |
+            inite-observations.json
+            inite-jest.json
