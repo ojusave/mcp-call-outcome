@@ -1,0 +1,6 @@
+agno==3.3.0
+mcp==2.3.0
+fastmcp==4.2.7
+anyio==4.16.0
+httpx2==2.18.1
+socksio==1.0.0

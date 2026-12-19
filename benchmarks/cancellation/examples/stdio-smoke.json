@@ -1,0 +1,28 @@
+{
+  "driver": "mcp-python",
+  "version": "1.29.0",
+  "protocol": "2025-11-25",
+  "transport": "stdio",
+  "local": "cancelled",
+  "ping": true,
+  "calls": [
+    {
+      "slot": 1,
+      "barrier": "before",
+      "state": "completed",
+      "marker_rows": 1,
+      "matching": 0,
+      "late": 0,
+      "events": [
+        "call_received",
+        "barrier_reached",
+        "deadline",
+        "marker_committed",
+        "completed"
+      ]
+    }
+  ],
+  "unmatched": 0,
+  "invalid": 0,
+  "notice_policy": "honor"
+}
