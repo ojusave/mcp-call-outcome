@@ -357,16 +357,20 @@ wheels = [
 ]
 
 [[package]]
-name = "mcp-call-outcome-fixture"
+name = "mcp-outcome-check"
 version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
+source = { editable = "." }
+
+[package.dev-dependencies]
+dev = [
     { name = "mcp" },
     { name = "pytest" },
 ]
 
 [package.metadata]
-requires-dist = [
+
+[package.metadata.requires-dev]
+dev = [
     { name = "mcp", specifier = ">=1.26,<2" },
     { name = "pytest", specifier = ">=8,<9" },
 ]

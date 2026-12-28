@@ -4,11 +4,19 @@ on:
     paths:
       - 'conformance/**'
       - 'fixture.py'
+      - 'ci/**'
+      - 'action.yml'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - '.github/workflows/client-conformance.yml'
   pull_request:
     paths:
       - 'conformance/**'
       - 'fixture.py'
+      - 'ci/**'
+      - 'action.yml'
+      - 'pyproject.toml'
+      - 'uv.lock'
       - '.github/workflows/client-conformance.yml'
   workflow_dispatch:
 
@@ -24,7 +32,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: python -m unittest conformance.test_contract -v
+      - run: python -m unittest conformance.test_contract conformance.test_cli -v
       - run: python -m conformance --iterations 100 --out protected-results.json
       - name: Verify the grader rejects the unsafe implementation
         shell: bash
@@ -48,3 +56,86 @@ jobs:
           path: |
             protected-results.json
             unsafe-results.json
+
+  packaging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the installed wheel outside the checkout
+        run: |
+          python -m pip wheel --no-deps . -w dist
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install --no-index dist/*.whl
+          cd "$RUNNER_TEMP"
+          mcp-outcome-check test --iterations 1 --junit reference.xml
+          mcp-outcome-check init
+          status=0
+          mcp-outcome-check test --adapter-dir . --adapter outcome_adapter:Host --iterations 1 --out template.json || status=$?
+          test "$status" = 1
+          python -c 'import json; assert [r["status"] for r in json.load(open("template.json"))["results"]] == ["unproven"] * 4'
+      - uses: ./
+        with:
+          adapter: conformance.reference:ReferenceAdapter
+          iterations: '1'
+      - run: test -s outcome-reports/results.xml && test -s outcome-reports/results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wheel-${{ matrix.python }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  inite-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: runner
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: inite-ai/mcp-metered-execution
+          ref: 171a9a4b64c8c8ec029563dbca857bf033823bbe
+          persist-credentials: false
+          path: inite
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Prepare pinned demo and run upstream tests
+        run: |
+          python -m pip install --no-deps ./runner
+          cd inite
+          node demo/prepare.mjs
+          node --test demo/held-store.test.mjs demo/shared-budget.test.mjs
+      - name: Check the independent adapter and deliberately stale workers
+        shell: bash
+        run: |
+          mkdir reports
+          adapter="$PWD/inite/conformance-ojusave"
+          DEMO_EVIDENCE="$PWD/reports/demo-evidence.jsonl" mcp-outcome-check test \
+            --adapter-dir "$adapter" --adapter demo_adapter:make_adapter \
+            --iterations 10 --out reports/demo.json --junit reports/demo.xml
+          status=0
+          mcp-outcome-check test --adapter-dir "$adapter" --adapter demo_adapter:make_broken_adapter \
+            --iterations 2 --out reports/broken.json --junit reports/broken.xml \
+            2> reports/broken-stderr.log || status=$?
+          test "$status" = 1
+          python runner/ci/check_inite.py reports
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: inite-host-observations
+          path: reports/

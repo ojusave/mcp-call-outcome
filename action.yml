@@ -1,0 +1,32 @@
+name: Check MCP client outcomes
+description: Test a host adapter for competing claims and delegated recovery
+inputs:
+  adapter:
+    description: Trusted Python module:factory from your checkout
+    required: true
+  adapter-dir:
+    description: Directory containing your adapter
+    default: '.'
+  iterations:
+    description: Races per worker count
+    default: '10'
+  report-dir:
+    description: Directory for the JSON and JUnit reports
+    default: 'outcome-reports'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ADAPTER: ${{ inputs.adapter }}
+        ADAPTER_DIR: ${{ inputs.adapter-dir }}
+        ITERATIONS: ${{ inputs.iterations }}
+        REPORT_DIR: ${{ inputs.report-dir }}
+      run: |
+        set -eu
+        target=$(mktemp -d "$RUNNER_TEMP/outcome-check.XXXXXX")
+        trap 'rm -rf "$target"' EXIT
+        python -m pip install --no-deps --target "$target" "$GITHUB_ACTION_PATH"
+        PYTHONPATH="$target${PYTHONPATH:+:$PYTHONPATH}" python -P -m conformance test \
+          --adapter="$ADAPTER" --adapter-dir="$ADAPTER_DIR" --iterations="$ITERATIONS" \
+          --out="$REPORT_DIR/results.json" --junit="$REPORT_DIR/results.xml"

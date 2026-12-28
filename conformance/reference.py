@@ -4,7 +4,7 @@ import subprocess
 import sys
 import time
 
-import fixture
+from . import _fixture as fixture
 from .contract import AccessDenied, Observation
 
 
@@ -44,12 +44,14 @@ class ReferenceAdapter:
                            s["signatures"], s["calls"], s["transfers"], s["spent"],
                            sum(o["reserved"] for o in s["operations"]))
 
+    def worker_command(self):
+        return [sys.executable, str(Path(fixture.__file__))]
+
     def race(self, workers):
         # This only injects faults and gathers observations. The runner grades them.
         # The unsafe negative control removes the existing-claim check from two
         # competing workers, while keeping the same cap and persist-before-send.
-        script = Path(fixture.__file__)
-        commands = [sys.executable, str(script), str(self.root), "--gate"]
+        commands = [*self.worker_command(), str(self.root), "--gate"]
         processes = []
         try:
             for i in range(workers):

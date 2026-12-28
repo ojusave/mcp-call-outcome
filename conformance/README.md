@@ -83,5 +83,4 @@ and settlement with atomic seller effect/result storage. It is not evidence of
 OAuth interoperability, real payment-rail atomicity, crash-during-send safety,
 distributed locking, permission revocation or expiry. The original fixture
 covers additional crash, budget and intent cases that are not yet part of this
-portable contract. This proposal needs review and comparison against at least
-one independently implemented adapter before claiming interoperability.
+portable contract. See the [independent host adapter and test boundaries](../ci/README.md).

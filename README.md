@@ -1,4 +1,99 @@
-# MCP call outcome: client handoff fixture
+# MCP Outcome Check
+
+Can two workers spend the same approval? Can a second actor read the first
+actor's result just because they share a wallet? Run the same checks against
+a local example or your own host. The runner records durable effects and
+writes JSON and JUnit XML. It is an experimental test contract for
+[FSIG #20](https://github.com/modelcontextprotocol/financial-services-interest-group/issues/20).
+
+## Try the runner
+
+Python 3.11+ on Linux or macOS, with Git. The wheel has no runtime dependencies.
+Install in a fresh virtual environment. For repeatable builds, replace
+`main` with a reviewed commit SHA.
+
+```sh
+python -m pip install "git+https://github.com/ojusave/mcp-call-outcome.git@main"
+mcp-outcome-check test --iterations 1 --out reference.json --junit reference.xml
+```
+
+Or run directly from a checkout with `python -m conformance --iterations 1 --out reference.json`.
+Both commands run **only the bundled SQLite example**. Expect two authorization
+cases and two races to pass. Each iteration adds one two-worker race and one
+eight-worker race. To verify that the checks catch a real double execution:
+
+```sh
+mcp-outcome-check test --adapter conformance.reference:unsafe_reference --iterations 1 --out broken.json
+```
+
+Expect exit 1, two passing authorization cases and two failed races. Inspect
+`evidence.after.transfer_count` in each failed row. Both should be 2.
+
+## Test your own host
+
+```sh
+mcp-outcome-check init
+# Implement the seven methods in outcome_adapter.py against your test host.
+mcp-outcome-check test --adapter-dir . --adapter outcome_adapter:Host \
+  --iterations 10 --out reports/host.json --junit reports/host.xml
+```
+
+The starter returns **unproven** until implemented. Only load trusted adapter
+code and use an isolated ledger with simulated payments. The runner needs
+observations from your host, signer and settlement records. An MCP endpoint
+URL alone cannot supply them. See the [adapter contract](conformance/README.md)
+and [INITE's external example](https://github.com/inite-ai/mcp-metered-execution/tree/171a9a4b64c8c8ec029563dbca857bf033823bbe/conformance-ojusave).
+
+| Result | Meaning | JUnit |
+| --- | --- | --- |
+| pass | All assertions for this case held | passing case |
+| fail | An observation contradicted the contract | failure |
+| unproven | An adapter or observation was unavailable | error |
+
+Exit 0 requires every case to pass. Any failed or unproven case exits 1.
+Invalid CLI arguments exit 2. Reports overwrite the specified files. Keep
+identifiers opaque and review reports before sharing them.
+
+## GitHub Actions
+
+After checking out your repository, setting up Python 3.11+ and installing
+your adapter's dependencies, add this step to a Linux or macOS job. Pin the
+action to a reviewed commit in your own workflow.
+
+```yaml
+- uses: ojusave/mcp-call-outcome@main
+  with:
+    adapter: outcome_adapter:Host
+    adapter-dir: .
+    iterations: '10'
+    report-dir: outcome-reports
+```
+
+The action requires an explicit adapter. It writes `results.json` and
+`results.xml` in the report directory even when a case fails. It needs no
+write permissions, live wallet or repository secrets. The
+[repository CI](.github/workflows/client-conformance.yml) exercises wheel
+installation, the composite action, the reference controls and INITE's pinned
+adapter. [SDK CI](.github/workflows/tests.yml) runs the crash suite and the
+same portable contract over stdio.
+
+## Scope and prior work
+
+- [Zambo's A1–A5 contract](https://github.com/zambodotdev/lost-response-test-contract/blob/main/CONTRACT.md)
+  covers recovery after a committed response is lost. [OpenAdapt's prototype](https://github.com/OpenAdaptAI/mcp-backend-state-poc)
+  counts backend writes after denial and retry. [MCP conformance #663](https://github.com/modelcontextprotocol/conformance/pull/663)
+  concerns a proposed call-statement client scenario. This runner does not
+  repeat those protocol or gateway tests.
+- The portable suite reuses the existing [draft v1 contract](https://github.com/ojusave/mcp-call-outcome/tree/b211a55cef8ab185355b21fbb6d5a93ff0674cc2/conformance).
+  Its subject is a host that claims an independently approved instruction
+  under contention and enforces who can continue it. The host profile expects
+  one signer invocation. It cannot grade a payer designed to re-sign the same
+  operation directly. Multiple signer calls alone do not prove multiple transfers.
+- See [integration results and reproduction](ci/README.md). These experiments
+  do not certify compliance with MCP or demonstrate live payment safety.
+
+## Original crash and handoff experiment
+
 
 [![Fixture tests](https://github.com/ojusave/mcp-call-outcome/actions/workflows/tests.yml/badge.svg)](https://github.com/ojusave/mcp-call-outcome/actions/workflows/tests.yml)
 
@@ -8,7 +103,7 @@ The central invariant: **atomically claim the approved instruction, persist its 
 
 This follows Mikefluff's [sequential handoff results](https://github.com/modelcontextprotocol/financial-services-interest-group/issues/20#issuecomment-7817492524) and [concurrent/interrupted-send results](https://github.com/modelcontextprotocol/financial-services-interest-group/issues/20#issuecomment-7823798381). It also includes the latter comment's requested negative control: sharing wallet spending authority does not grant continuation of another worker's instruction or access to its saved answer. This is independent corroboration and a negative control, not a claim that those scenarios remain untested upstream.
 
-## Reproduce
+### Reproduce
 
 Requires Python 3.11+ on macOS or Linux and [uv](https://docs.astral.sh/uv/). CI uses Python 3.12 and the committed lockfile (MCP Python SDK 1.30.0, the SDK's 1.x API).
 
@@ -25,7 +120,7 @@ RACE_ITERATIONS=2 uv run pytest -q
 
 The negative-control test **passes when the deliberately unsafe implementation produces two transfers**. It is not a skipped or expected-failure test. Every race launches fresh Python interpreters; no shared in-memory lock protects the claim. A gate makes every racing worker read the held state before any worker proceeds.
 
-## Cases
+### Cases
 
 | Scenario | Asserted outcome |
 | --- | --- |
@@ -48,7 +143,7 @@ The negative-control test **passes when the deliberately unsafe implementation p
 
 The five intent branches are undecided, model-suggested retry, application-confirmed retry, user-approved separate instruction with insufficient budget, and the same instruction with sufficient budget. K is already recorded as spent (2 units); caps are 3 and 5. Tests never move real funds.
 
-## Model and boundaries
+### Model and boundaries
 
 `fixture.py` uses three SQLite files: client state, simulated signer records, and simulated seller settlement. The host uses `BEGIN IMMEDIATE` and `synchronous=FULL`. Its claim transaction checks continuation authority, evidence and available budget, then writes the operation's approval reference, key, reservation and instruction transition together. Each instruction also retains its parent K and evidence source.
 
@@ -62,17 +157,6 @@ The authority checks are a host-local ACL. In SDK tests the trusted launcher sup
 
 **Safety costs liveness here:** after a crash between claim and dispatch, an absent seller record remains unknown. The operation and reservation can remain pending indefinitely. The fixture does not redispatch or release budget on absence alone. A production system needs authoritative reconciliation or an explicitly safe recovery protocol.
 
-## Evidence and contributing upstream
+### Original evidence
 
 [Local raw output](evidence/local.log), [JUnit report](evidence/local.xml), and [environment/source manifest](evidence/manifest.json) accompany the implementation. GitHub Actions runs the full suite on Linux and macOS and retains its own logs and JUnit artifacts. Consult each run's status; a configured workflow is not itself evidence of a pass.
-
-The intended next step is to agree on a shared-fixture location and adapt these assertions to it, including comparison against INITE. No upstream PR is implied by this repository.
-
-
-### Portable client safety contract
-
-The experimental [conformance harness](conformance/README.md) extracts
-continuation authority and atomic claim assertions behind a replaceable adapter.
-Run it without dependencies using `python -m conformance --out results.json`.
-It includes explicit negative controls and reports each case independently;
-no claim of upstream adoption or third-party conformance is made.

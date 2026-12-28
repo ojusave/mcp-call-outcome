@@ -5,3 +5,7 @@ __pycache__/
 *.db-shm
 *.db-wal
 test-results.xml
+
+build/
+dist/
+*.egg-info/
