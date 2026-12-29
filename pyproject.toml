@@ -10,9 +10,14 @@ requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 dependencies = []
+authors = [{name = "Ojus Save"}]
+keywords = ["mcp", "testing", "concurrency", "idempotency", "agents"]
 
 [project.urls]
 Repository = "https://github.com/ojusave/mcp-call-outcome"
+
+Documentation = "https://github.com/ojusave/mcp-call-outcome/blob/main/conformance/README.md"
+Issues = "https://github.com/ojusave/mcp-call-outcome/issues"
 
 [project.scripts]
 mcp-outcome-check = "conformance.__main__:main"

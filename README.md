@@ -8,12 +8,13 @@ writes JSON and JUnit XML. It is an experimental test contract for
 
 ## Try the runner
 
-Python 3.11+ on Linux or macOS, with Git. The wheel has no runtime dependencies.
-Install in a fresh virtual environment. For repeatable builds, replace
-`main` with a reviewed commit SHA.
+Use Python 3.11+ on Linux or macOS in a fresh virtual environment.
+The wheel has no runtime dependencies. To install version 0.1.0 from PyPI
+once published, use `python -m pip install mcp-outcome-check==0.1.0`.
+You can also install the latest source directly from GitHub:
 
 ```sh
-python -m pip install "git+https://github.com/ojusave/mcp-call-outcome.git@main"
+python -m pip install "https://github.com/ojusave/mcp-call-outcome/archive/refs/heads/main.zip"
 mcp-outcome-check test --iterations 1 --out reference.json --junit reference.xml
 ```
 
@@ -41,7 +42,7 @@ mcp-outcome-check test --adapter-dir . --adapter outcome_adapter:Host \
 The starter returns **unproven** until implemented. Only load trusted adapter
 code and use an isolated ledger with simulated payments. The runner needs
 observations from your host, signer and settlement records. An MCP endpoint
-URL alone cannot supply them. See the [adapter contract](conformance/README.md)
+URL alone cannot supply them. See the [adapter contract](https://github.com/ojusave/mcp-call-outcome/blob/main/conformance/README.md)
 and [INITE's external example](https://github.com/inite-ai/mcp-metered-execution/tree/171a9a4b64c8c8ec029563dbca857bf033823bbe/conformance-ojusave).
 
 | Result | Meaning | JUnit |
@@ -57,8 +58,8 @@ identifiers opaque and review reports before sharing them.
 ## GitHub Actions
 
 After checking out your repository, setting up Python 3.11+ and installing
-your adapter's dependencies, add this step to a Linux or macOS job. Pin the
-action to a reviewed commit in your own workflow.
+your adapter's dependencies, add this step to a Linux or macOS job. For version 0.1.0 use the release tag `v0.1.0` once available.
+For repeatable builds, pin the action to a reviewed commit SHA.
 
 ```yaml
 - uses: ojusave/mcp-call-outcome@main
@@ -72,9 +73,9 @@ action to a reviewed commit in your own workflow.
 The action requires an explicit adapter. It writes `results.json` and
 `results.xml` in the report directory even when a case fails. It needs no
 write permissions, live wallet or repository secrets. The
-[repository CI](.github/workflows/client-conformance.yml) exercises wheel
+[repository CI](https://github.com/ojusave/mcp-call-outcome/blob/main/.github/workflows/client-conformance.yml) exercises wheel
 installation, the composite action, the reference controls and INITE's pinned
-adapter. [SDK CI](.github/workflows/tests.yml) runs the crash suite and the
+adapter. [SDK CI](https://github.com/ojusave/mcp-call-outcome/blob/main/.github/workflows/tests.yml) runs the crash suite and the
 same portable contract over stdio.
 
 ## Scope and prior work
@@ -89,7 +90,7 @@ same portable contract over stdio.
   under contention and enforces who can continue it. The host profile expects
   one signer invocation. It cannot grade a payer designed to re-sign the same
   operation directly. Multiple signer calls alone do not prove multiple transfers.
-- See [integration results and reproduction](ci/README.md). These experiments
+- See [integration results and reproduction](https://github.com/ojusave/mcp-call-outcome/blob/main/ci/README.md). These experiments
   do not certify compliance with MCP or demonstrate live payment safety.
 
 ## Original crash and handoff experiment
@@ -159,4 +160,4 @@ The authority checks are a host-local ACL. In SDK tests the trusted launcher sup
 
 ### Original evidence
 
-[Local raw output](evidence/local.log), [JUnit report](evidence/local.xml), and [environment/source manifest](evidence/manifest.json) accompany the implementation. GitHub Actions runs the full suite on Linux and macOS and retains its own logs and JUnit artifacts. Consult each run's status; a configured workflow is not itself evidence of a pass.
+[Local raw output](https://github.com/ojusave/mcp-call-outcome/blob/main/evidence/local.log), [JUnit report](https://github.com/ojusave/mcp-call-outcome/blob/main/evidence/local.xml), and [environment/source manifest](https://github.com/ojusave/mcp-call-outcome/blob/main/evidence/manifest.json) accompany the implementation. GitHub Actions runs the full suite on Linux and macOS and retains its own logs and JUnit artifacts. Consult each run's status; a configured workflow is not itself evidence of a pass.

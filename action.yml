@@ -1,5 +1,9 @@
 name: Check MCP client outcomes
-description: Test a host adapter for competing claims and delegated recovery
+description: Check whether competing MCP workers execute one approval twice and whether only authorized actors can recover the result.
+author: Ojus Save
+branding:
+  icon: check-circle
+  color: blue
 inputs:
   adapter:
     description: Trusted Python module:factory from your checkout
