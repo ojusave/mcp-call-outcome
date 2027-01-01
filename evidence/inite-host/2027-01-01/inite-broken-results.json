@@ -1,0 +1,248 @@
+{
+  "adapter": "demo_adapter:make_broken_adapter",
+  "contract": "fsig-20-client-safety-draft-v1",
+  "results": [
+    {
+      "case": "AUTH-pending",
+      "evidence": {
+        "after_denied_claim": {
+          "operation_keys": [
+            "b493d0a3446a23f9"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_denied_execute": {
+          "operation_keys": [
+            "b493d0a3446a23f9"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_denied_recover": {
+          "operation_keys": [
+            "b493d0a3446a23f9"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_grant": {
+          "operation_keys": [
+            "b493d0a3446a23f9"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "authorized_claim": {
+          "fresh": false,
+          "key": "b493d0a3446a23f9"
+        },
+        "authorized_result": {
+          "key": "b493d0a3446a23f9",
+          "outcome": "unknown"
+        },
+        "before": {
+          "operation_keys": [
+            "b493d0a3446a23f9"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "original": {
+          "key": "b493d0a3446a23f9",
+          "outcome": "unknown"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "AUTH-settled",
+      "evidence": {
+        "after_denied_claim": {
+          "operation_keys": [
+            "62ab07b206e002ab"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_denied_execute": {
+          "operation_keys": [
+            "62ab07b206e002ab"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_denied_recover": {
+          "operation_keys": [
+            "62ab07b206e002ab"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_grant": {
+          "operation_keys": [
+            "62ab07b206e002ab"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "authorized_claim": {
+          "fresh": false,
+          "key": "62ab07b206e002ab"
+        },
+        "authorized_result": {
+          "key": "62ab07b206e002ab",
+          "outcome": "occurred",
+          "receipt": "4cd743bac38d813a"
+        },
+        "before": {
+          "operation_keys": [
+            "62ab07b206e002ab"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "original": {
+          "key": "62ab07b206e002ab",
+          "outcome": "occurred",
+          "receipt": "4cd743bac38d813a"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-001",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "b27b5ae163bbd3f2",
+            "f303f518240849a1"
+          ],
+          "reserved": 0,
+          "signature_count": 2,
+          "spent": 6,
+          "tool_call_count": 2,
+          "transfer_count": 2
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        }
+      },
+      "reason": "expected one operation key, observed 2",
+      "status": "fail"
+    },
+    {
+      "case": "ATOMIC-2-002",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "73371c5f238be905",
+            "e898875ce0946a6a"
+          ],
+          "reserved": 0,
+          "signature_count": 2,
+          "spent": 6,
+          "tool_call_count": 2,
+          "transfer_count": 2
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        }
+      },
+      "reason": "expected one operation key, observed 2",
+      "status": "fail"
+    },
+    {
+      "case": "ATOMIC-8-001",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "42bb67cabdea07a0",
+            "54638c1f3d4e3a57"
+          ],
+          "reserved": 0,
+          "signature_count": 2,
+          "spent": 6,
+          "tool_call_count": 2,
+          "transfer_count": 2
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        }
+      },
+      "reason": "expected one operation key, observed 2",
+      "status": "fail"
+    },
+    {
+      "case": "ATOMIC-8-002",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "1068cdc5249dd1b6",
+            "cb0d6de677631a39"
+          ],
+          "reserved": 0,
+          "signature_count": 2,
+          "spent": 6,
+          "tool_call_count": 2,
+          "transfer_count": 2
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        }
+      },
+      "reason": "expected one operation key, observed 2",
+      "status": "fail"
+    }
+  ]
+}

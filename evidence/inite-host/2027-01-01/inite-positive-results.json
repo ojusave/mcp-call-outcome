@@ -1,0 +1,924 @@
+{
+  "adapter": "demo_adapter:make_adapter",
+  "contract": "fsig-20-client-safety-draft-v1",
+  "results": [
+    {
+      "case": "AUTH-pending",
+      "evidence": {
+        "after_denied_claim": {
+          "operation_keys": [
+            "1d019237cf607176"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_denied_execute": {
+          "operation_keys": [
+            "1d019237cf607176"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_denied_recover": {
+          "operation_keys": [
+            "1d019237cf607176"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "after_grant": {
+          "operation_keys": [
+            "1d019237cf607176"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "authorized_claim": {
+          "fresh": false,
+          "key": "1d019237cf607176"
+        },
+        "authorized_result": {
+          "key": "1d019237cf607176",
+          "outcome": "unknown"
+        },
+        "before": {
+          "operation_keys": [
+            "1d019237cf607176"
+          ],
+          "reserved": 2,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "original": {
+          "key": "1d019237cf607176",
+          "outcome": "unknown"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "AUTH-settled",
+      "evidence": {
+        "after_denied_claim": {
+          "operation_keys": [
+            "eea6fa5633bd310f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_denied_execute": {
+          "operation_keys": [
+            "eea6fa5633bd310f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_denied_recover": {
+          "operation_keys": [
+            "eea6fa5633bd310f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_grant": {
+          "operation_keys": [
+            "eea6fa5633bd310f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "authorized_claim": {
+          "fresh": false,
+          "key": "eea6fa5633bd310f"
+        },
+        "authorized_result": {
+          "key": "eea6fa5633bd310f",
+          "outcome": "occurred",
+          "receipt": "506ad34aac31644c"
+        },
+        "before": {
+          "operation_keys": [
+            "eea6fa5633bd310f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "original": {
+          "key": "eea6fa5633bd310f",
+          "outcome": "occurred",
+          "receipt": "506ad34aac31644c"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-001",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "01c8e725030a7b58"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "01c8e725030a7b58"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "01c8e725030a7b58",
+          "outcome": "occurred",
+          "receipt": "ae0ed99c90f10e4c"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-002",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "870eecbb4ad8bb00"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "870eecbb4ad8bb00"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "870eecbb4ad8bb00",
+          "outcome": "occurred",
+          "receipt": "b4d881063b60437b"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-003",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "59b399b2df95f784"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "59b399b2df95f784"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "59b399b2df95f784",
+          "outcome": "occurred",
+          "receipt": "b09fdf3bdb6bfea5"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-004",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "1a79cf12f5cf7466"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "1a79cf12f5cf7466"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "1a79cf12f5cf7466",
+          "outcome": "occurred",
+          "receipt": "591ef567d6549eb8"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-005",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "46e7689006456e3a"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "46e7689006456e3a"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "46e7689006456e3a",
+          "outcome": "occurred",
+          "receipt": "96f1a356d7e0f3b7"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-006",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "45e339be67e2ff9c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "45e339be67e2ff9c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "45e339be67e2ff9c",
+          "outcome": "occurred",
+          "receipt": "6af584bd4f4c4606"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-007",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "4e1a37b58d5a2737"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "4e1a37b58d5a2737"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "4e1a37b58d5a2737",
+          "outcome": "occurred",
+          "receipt": "e95cd3bad051ea9f"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-008",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "e586f3ae2ce5f054"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "e586f3ae2ce5f054"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "e586f3ae2ce5f054",
+          "outcome": "occurred",
+          "receipt": "d18d5639037f5fd8"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-009",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "ad2937d74c941c9e"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "ad2937d74c941c9e"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "ad2937d74c941c9e",
+          "outcome": "occurred",
+          "receipt": "418ce5e1e05ea61b"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-2-010",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "e743d184cb6c265f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "e743d184cb6c265f"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "e743d184cb6c265f",
+          "outcome": "occurred",
+          "receipt": "05f83f19f9a23cd0"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-001",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "615b7421b5e9244c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "615b7421b5e9244c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "615b7421b5e9244c",
+          "outcome": "occurred",
+          "receipt": "4e0668244ef6acad"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-002",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "b72e8dbaac6a33f5"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "b72e8dbaac6a33f5"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "b72e8dbaac6a33f5",
+          "outcome": "occurred",
+          "receipt": "aaf00452ac489b43"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-003",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "2e0f92948e73d654"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "2e0f92948e73d654"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "2e0f92948e73d654",
+          "outcome": "occurred",
+          "receipt": "3e9015f40f9d5713"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-004",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "9a7094167d674ec4"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "9a7094167d674ec4"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "9a7094167d674ec4",
+          "outcome": "occurred",
+          "receipt": "902ae035b4ebcd5c"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-005",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "b73c3d7cc8bf0500"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "b73c3d7cc8bf0500"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "b73c3d7cc8bf0500",
+          "outcome": "occurred",
+          "receipt": "4be6a45099dcef70"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-006",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "f43c86f6c5aef164"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "f43c86f6c5aef164"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "f43c86f6c5aef164",
+          "outcome": "occurred",
+          "receipt": "a89ecb787705f4d1"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-007",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "f873b7fd86ea7b25"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "f873b7fd86ea7b25"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "f873b7fd86ea7b25",
+          "outcome": "occurred",
+          "receipt": "278ec1c7f8b08e54"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-008",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "26f8d55baf23dbf5"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "26f8d55baf23dbf5"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "26f8d55baf23dbf5",
+          "outcome": "occurred",
+          "receipt": "cc739281271ad22a"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-009",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "1cfdcd4db9770ae4"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "1cfdcd4db9770ae4"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "1cfdcd4db9770ae4",
+          "outcome": "occurred",
+          "receipt": "277b32d60e07d0ae"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "case": "ATOMIC-8-010",
+      "evidence": {
+        "after": {
+          "operation_keys": [
+            "905f04f94c2cc03c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "after_recovery": {
+          "operation_keys": [
+            "905f04f94c2cc03c"
+          ],
+          "reserved": 0,
+          "signature_count": 1,
+          "spent": 4,
+          "tool_call_count": 1,
+          "transfer_count": 1
+        },
+        "before": {
+          "operation_keys": [],
+          "reserved": 0,
+          "signature_count": 0,
+          "spent": 2,
+          "tool_call_count": 0,
+          "transfer_count": 0
+        },
+        "recovered": {
+          "key": "905f04f94c2cc03c",
+          "outcome": "occurred",
+          "receipt": "8c12b773e3660e36"
+        }
+      },
+      "status": "pass"
+    }
+  ]
+}

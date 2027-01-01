@@ -1,0 +1,233 @@
+{
+  "contract": "fsig-20-client-safety-draft-v1",
+  "date": "2027-01-01",
+  "positive_aggregate_matches_upstream_bytes": true,
+  "published_negative_raw_output_present": false,
+  "run_kind": "local reproduction of published INITE host adapter",
+  "runs": {
+    "broken": {
+      "exit_code": 1,
+      "fail": 4,
+      "iterations": 2,
+      "pass": 2
+    },
+    "positive": {
+      "exit_code": 0,
+      "fail": 0,
+      "iterations": 10,
+      "pass": 22
+    }
+  },
+  "runtime": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "os": "Linux x86_64",
+    "python": "3.12.16"
+  },
+  "source_blobs": [
+    {
+      "git_blob_sha1": "fc71a7ce96a7a1fb0c21fa66132e9e7055d4c603",
+      "path": "README.md",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "965c4d8a62522c630b96b58c0e43432e37a0ef16",
+      "path": "demo/package.json",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "be1de489a9d3a49c95e4d7aecfd078423f0a12b3",
+      "path": "demo/runtime.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "f17747f2988fd7109c7ba6e4c845899e7d1fa523",
+      "path": "demo/billing.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "4dc11a54e31d56bbc1ad90768590e4d58ddadcb6",
+      "path": "demo/held-store.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "d99c29f96658bce85ce692634ae95d6b312bb1dd",
+      "path": "demo/held-client.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "355800fe1fdbeb814f4ca0e51ec8fcd9d4a8189c",
+      "path": "demo/cases/worker-host.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "bf1b5ce771e788621445d8e573d860c37b913e24",
+      "path": "demo/cases/evidence.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "1535347eb1c764c0d2ec23a38288f2bd256edc16",
+      "path": "demo/cases/stale-worker.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "ae933fab0755e5180cbbb3bdb07986113626fe78",
+      "path": "conformance-ojusave/demo-summary.json",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "5f498b209236eb187316bc99f651e6ca00782611",
+      "path": "conformance-ojusave/demo-results.json",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "a215e81c7daab082a30f8b54dd6f6100c3c69cae",
+      "path": "conformance-ojusave/demo-evidence.jsonl",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "3e63df658169e9b5c100c9f13483a7ec822ab6c7",
+      "path": "demo/package-lock.json",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "8a44362909d185d2c15b805a467180eacdd21c5f",
+      "path": "conformance-ojusave/run.py",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "861365ed5bd10f9aede4b1a76d567e2b21f5afeb",
+      "path": "conformance-ojusave/demo_adapter.py",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "d42e205fb328a6b89e8b2a6dbe67d5ad8eb148e7",
+      "path": "conformance-ojusave/bridge.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "62e8abbf15885ba07ed8bc71521f6379af171635",
+      "path": "conformance-ojusave/summarize.py",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "d47f0e3c9b27174b82780a0b3bffcaa851901dcf",
+      "path": "demo/operation.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "f151c9a0a28eba15ed364b31e50e70746f1d310e",
+      "path": "demo/seller-endpoint.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "3501cb2b3039bc2ed80f148bae55d27211bb4057",
+      "path": "demo/invoices.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "b5935fda4313ba1a1847592508a3434cd45e020a",
+      "path": "demo/test-wallet.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "e1e3f567413add379f8d0f36f59b73029ea09aa4",
+      "path": "verify/paid-call.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "97f00728942d9718116b5cddfce07c1b3ca03c97",
+      "path": "demo/protocol.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "5e261cdb1ee749d0f6ab1da3d97e7a50ac6b872a",
+      "path": "demo/invoice-client.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "8e4a5b5e101fc611f71bbed9e849981cba802f26",
+      "path": "demo/held-journal.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "aaf3b0c97ee5a4b27defbe3b4eefd382ae223689",
+      "path": "demo/delegation.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "b2a07dbafe40b38f12f3a21e9ef9e60e53b2c9cc",
+      "path": "demo/quote-hashes.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "eac0aa070dd02143d29f638f7d533325af2dc419",
+      "path": "demo/invoice-server.mjs",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "bfadab9bae5f9241c30a2aef13fd78d80735618d",
+      "path": "README.md",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "dc78e7277246ddca38bf30654b84627bf75e31f5",
+      "path": "conformance/README.md",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "d09136f4e4da38e00d493f6579d6bf4f26788b57",
+      "path": "conformance/__init__.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "b492cdcc778fa2c87d8a2fae11c40eaf9750f569",
+      "path": "conformance/__main__.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "45f3379eb4d0b2881021e582d18559971365a956",
+      "path": "conformance/contract.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "29efa20b8a8f519010cc966d465bc473afbce6b2",
+      "path": "conformance/reference.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "5558af3837f19d0b17b58d3f007f0752ee501f05",
+      "path": "fixture.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "6b6f51bf3d8751faa6b5f63deaf3fd642c2aef00",
+      "path": "conformance/test_contract.py",
+      "source": "fixture"
+    },
+    {
+      "git_blob_sha1": "57bc88a15a0ee8266c259b2667e64608d3f7e292",
+      "path": "LICENSE",
+      "source": "host"
+    },
+    {
+      "git_blob_sha1": "27afc4ba573e306faaaea0c69cdca9df1c5aea9e",
+      "path": "LICENSE",
+      "source": "fixture"
+    }
+  ],
+  "sources": {
+    "billing": {
+      "commit": "a54a317531ebf36b63ba16df485c7e1ea1140ba3",
+      "repository": "inite-ai/inite-billing-service"
+    },
+    "fixture": {
+      "commit": "b211a55cef8ab185355b21fbb6d5a93ff0674cc2",
+      "repository": "ojusave/mcp-call-outcome"
+    },
+    "host": {
+      "commit": "171a9a4b64c8c8ec029563dbca857bf033823bbe",
+      "repository": "inite-ai/mcp-metered-execution"
+    }
+  }
+}

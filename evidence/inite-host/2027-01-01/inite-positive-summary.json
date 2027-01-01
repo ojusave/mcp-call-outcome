@@ -1,0 +1,123 @@
+{
+  "adapter": "demo_adapter:make_adapter",
+  "atomic": {
+    "2": {
+      "distinctWorkerProcesses": {
+        "2": 10
+      },
+      "operationKeysPerRace": {
+        "1": 10
+      },
+      "races": 10,
+      "signerCallsPerRace": {
+        "1": 10
+      },
+      "spentReservedAfter": {
+        "4/0": 10
+      },
+      "status": {
+        "pass": 10
+      },
+      "toolCallsPerRace": {
+        "1": 10
+      },
+      "transfersPerRace": {
+        "1": 10
+      },
+      "workersAskedToSign": {
+        "1": 10
+      },
+      "workersReadyBeforeStart": {
+        "2": 10
+      }
+    },
+    "8": {
+      "distinctWorkerProcesses": {
+        "8": 10
+      },
+      "operationKeysPerRace": {
+        "1": 10
+      },
+      "races": 10,
+      "signerCallsPerRace": {
+        "1": 10
+      },
+      "spentReservedAfter": {
+        "4/0": 10
+      },
+      "status": {
+        "pass": 10
+      },
+      "toolCallsPerRace": {
+        "1": 10
+      },
+      "transfersPerRace": {
+        "1": 10
+      },
+      "workersAskedToSign": {
+        "1": 10
+      },
+      "workersReadyBeforeStart": {
+        "8": 10
+      }
+    }
+  },
+  "contract": "fsig-20-client-safety-draft-v1",
+  "denied": {
+    "AUTH-pending": {
+      "operations": {
+        "claim": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        },
+        "execute": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        },
+        "recover": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        }
+      },
+      "sellerOtherBuyer": {
+        "disclosed": [],
+        "lookups": 1,
+        "outcome": "unknown",
+        "phase": "pending"
+      },
+      "status": "pass"
+    },
+    "AUTH-settled": {
+      "operations": {
+        "claim": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        },
+        "execute": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        },
+        "recover": {
+          "hostLookups": 0,
+          "reason": "Instruction not delegated",
+          "returnedFields": []
+        }
+      },
+      "sellerOtherBuyer": {
+        "disclosed": [],
+        "lookups": 1,
+        "outcome": "unknown",
+        "phase": "sent"
+      },
+      "status": "pass"
+    }
+  },
+  "status": {
+    "pass": 22
+  }
+}

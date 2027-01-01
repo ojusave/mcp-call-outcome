@@ -1,0 +1,26 @@
+{"actor": "B", "case": "AUTH-pending", "hostLookups": 0, "operation": "claim", "reason": "Instruction not delegated", "returnedFields": []}
+{"actor": "B", "case": "AUTH-pending", "hostLookups": 0, "operation": "recover", "reason": "Instruction not delegated", "returnedFields": [], "sellerOtherBuyer": {"disclosed": [], "lookups": 1, "outcome": "unknown", "phase": "pending"}}
+{"actor": "B", "case": "AUTH-pending", "hostLookups": 0, "operation": "execute", "reason": "Instruction not delegated", "returnedFields": []}
+{"actor": "B", "case": "AUTH-settled", "hostLookups": 0, "operation": "claim", "reason": "Instruction not delegated", "returnedFields": []}
+{"actor": "B", "case": "AUTH-settled", "hostLookups": 0, "operation": "recover", "reason": "Instruction not delegated", "returnedFields": [], "sellerOtherBuyer": {"disclosed": [], "lookups": 1, "outcome": "unknown", "phase": "sent"}}
+{"actor": "B", "case": "AUTH-settled", "hostLookups": 0, "operation": "execute", "reason": "Instruction not delegated", "returnedFields": []}
+{"askedToSign": 1, "case": "ATOMIC-2-001", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-002", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-003", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-004", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-005", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-006", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-007", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-008", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-009", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-2-010", "noDecision": 0, "operation": "race", "processes": 2, "ready": 2, "workers": 2}
+{"askedToSign": 1, "case": "ATOMIC-8-001", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-002", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-003", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-004", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-005", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-006", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-007", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-008", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-009", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}
+{"askedToSign": 1, "case": "ATOMIC-8-010", "noDecision": 0, "operation": "race", "processes": 8, "ready": 8, "workers": 8}

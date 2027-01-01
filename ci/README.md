@@ -10,6 +10,12 @@ are separate evidence. We reuse that adapter unchanged.
 | INITE stale worker | Both authorization cases passed. All four races failed with two distinct keys and two simulated transfers each. |
 | Python MCP SDK 1.30.0 over stdio | 4/4 portable checks passed with one race per worker count. The original 22 pytest cases also passed. |
 
+The [January 1, 2027 host-adapter rerun](../evidence/inite-host/2027-01-01/README.md)
+retains the raw protected and broken-control reports, event records, aggregate
+summaries, pinned source manifest and verification script. Its protected
+aggregate matches INITE's published aggregate byte-for-byte. This is a local
+rerun, separate from INITE's own published results.
+
 The SDK adapter uses the reference host's SQLite claim and budget logic.
 The winning worker calls the payment tool over stdio. Recovery uses the
 outcome tool on a new connection. This tests the transport with a local
